@@ -1,0 +1,405 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=none]{metropolis}
+\usepackage[sfdefault,book]{FiraSans}
+\usepackage{newtxsf}
+\usepackage{amsmath,mathtools,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{ink}{HTML}{1F2A30}
+\definecolor{teal}{HTML}{0F6E7A}
+\definecolor{rust}{HTML}{B6471E}
+\definecolor{slate}{HTML}{5B6B73}
+\definecolor{paper}{HTML}{FBFAF7}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{alerted text}{fg=rust}
+\setbeamercolor{progress bar}{fg=teal,bg=teal!25}
+\setbeamercolor{title separator}{fg=teal}
+\setbeamercolor{frametitle}{bg=ink,fg=paper}
+\metroset{titleformat frame=regular}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{institute}{size=\small}
+\setbeamertemplate{frame footer}{\scriptsize\color{slate}Devansh Bhardwaj \,\textbullet\, PHY673 seminar, 18 November 2026}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+% narrower title bar and footer, aligned with the text
+\makeatletter
+\setlength{\metropolis@frametitle@padding}{1.45ex}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0pt,leftskip=8mm,rightskip=8mm]{frametitle}%
+  \metropolis@frametitlestrut@start\insertframetitle\nolinebreak\metropolis@frametitlestrut@end%
+  \end{beamercolorbox}%
+  \usebeamertemplate*{progress bar in head/foot}%
+}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0pt,leftskip=8mm,rightskip=8mm,ht=2.4ex,dp=1.8ex]{footline}%
+    \usebeamerfont{page number in head/foot}%
+    \usebeamertemplate*{frame footer}\hfill\usebeamertemplate*{frame numbering}%
+  \end{beamercolorbox}}
+\makeatother
+\setbeamertemplate{itemize item}{\color{teal}\rule[0.25ex]{0.9ex}{0.9ex}}
+\setbeamertemplate{itemize subitem}{\color{slate}\rule[0.35ex]{0.7ex}{0.7ex}}
+\setbeamertemplate{enumerate item}{\color{teal}\bfseries\insertenumlabel.}
+\setlength{\leftmargini}{1.4em}
+
+\newcommand{\fsize}{\small
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}}
+\newcommand{\lit}[1]{{\color{slate}\scriptsize[#1]}}
+\newcommand{\hd}[1]{\textbf{\color{teal}#1}}
+
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\CL}{C_{L}}
+\newcommand{\CR}{C_{R}}
+\newcommand{\FL}{F_{L}}
+\newcommand{\FR}{F_{R}}
+\newcommand{\psiL}{\psi_{L}}
+\newcommand{\psiR}{\psi_{R}}
+\newcommand{\PE}{\mathrm{PE}}
+\newcommand{\PEF}{\mathrm{PEF}}
+\newcommand{\Haar}[1]{\int\! d\mu_{#1}}
+\newcommand{\chr}[1]{\chi_{(#1)}}
+\newcommand{\Hs}{\mathcal{H}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Mpl}{M_{\rm Pl}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\PP}{P(\D;x)}
+\newcommand{\order}{\mathcal{O}}
+\newcommand{\Ric}{R_{\mu\nu}}
+\newcommand{\Riem}{R_{\mu\nu\rho\sigma}}
+\newcommand{\Weyl}{C_{\mu\nu\rho\sigma}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\tcI}{\tilde{\mathcal{I}}}
+\newcommand{\tcC}{\tilde{\mathcal{C}}}
+\newcommand{\tcF}{\tilde{\mathcal{F}}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\thalf}{\tfrac32}
+
+\title{Operator construction with spin-2 and spin-3/2 fields}
+\subtitle{Hilbert-series methods}
+\author{Devansh Bhardwaj}
+\institute{PHY673 Effective Field Theory, IIT Kanpur\\[2pt]
+  Based on Ruhdorfer, Serra, Weiler, arXiv:1908.08050 (JHEP 05 (2020) 083)}
+\date{18 November 2026}
+\begin{document}
+% the metropolis title page is 13.8pt too tall
+\addtobeamertemplate{title page}{\vspace*{-13.8pt}}{}
+\maketitle
+
+\begin{frame}{Problem: a basis of independent operators}
+\fsize
+An EFT is the most general local Lagrangian allowed by the fields and the symmetries:
+\[
+\mathcal L_{\rm EFT}=\mathcal L_{d\le4}+\sum_{d>4}\frac{1}{\Lam^{d-4}}\sum_{i=1}^{n_d}c^{(d)}_i\,\order^{(d)}_i .
+\]
+Needed at each $d$: a basis and its size $n_d$. Operators with the same S-matrix are identified:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \textbf{equations of motion}: $\Box\phi$, $\partial_\mu F^{\mu\nu}$, $\Ric$, \dots\ are removed by field redefinitions;
+\item \textbf{integration by parts}: $\order\sim\order+\partial_\mu J^\mu$;
+\item \textbf{algebraic identities}: Bianchi, Fierz, Schouten, identities special to four dimensions.
+\end{enumerate}
+The \textbf{Hilbert series} is the generating function of the answer,
+\[
+\Hs(\D,\{\phi_i\})=\sum_{k,\,r}c_{k,r}\;\D^{k}\,\phi_1^{r_1}\cdots\phi_n^{r_n},
+\]
+with $c_{k,r}$ the number of independent operators with $k$ derivatives and $r_i$ fields $\phi_i$. For the Standard Model with one generation, $n_d=2,\ 84,\ 30,\ 993$ at $d=5,6,7,8$. \lit{Henning, Lu, Melia, Murayama 2015}\par\smallskip
+\textbf{We ask the same question for spin 2 (graviton) and spin $\thalf$ (gravitino), redundancies included.}
+\end{frame}
+
+\begin{frame}{Why: general relativity is an effective field theory}
+\fsize
+\[
+S=\int\! d^4x\,\sqrt{-g}\,\Big[-\frac{\Mpl^2}{2}R+a\,R^2+b\,\Ric R^{\mu\nu}+c\,\Riem R^{\mu\nu\rho\sigma}
++\frac{e}{\Lam^2}\,\mathrm{Riem}^3+\dots\Big]
+\]
+Loops and heavy physics generate every term allowed by diffeomorphism invariance. Which coefficients are physical?
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cll@{}}
+\toprule
+dimension & operator & status in the operator basis\\
+\midrule
+4 & $R^2$,\ \ $\Ric R^{\mu\nu}$ & vanish on shell ($\Ric=0$ in vacuum): removed by a redefinition $g_{\mu\nu}\to g_{\mu\nu}+\delta g_{\mu\nu}$\\
+4 & $\Riem R^{\mu\nu\rho\sigma}$ & Gauss--Bonnet: $R^2-4\Ric R^{\mu\nu}+\Riem R^{\mu\nu\rho\sigma}$ is a total derivative in $d=4$\\
+6 & $\mathrm{Riem}^3$ & survives. How many independent contractions? And at dimension 8, 10, \dots?\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Dimension 4 is empty: pure gravity is one-loop finite, its two-loop divergence is cubic in curvature. \lit{'t Hooft, Veltman 1974; Goroff, Sagnotti 1986}
+\item By hand, errors come early: two operators of a published scalar-gravity basis are redundant. \lit{RSW~App.~B}
+\item \textbf{A systematic count tells how many independent corrections to GR exist at each order.}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How (1/3): build with field strengths, not potentials}
+\fsize
+\begin{center}
+\renewcommand{\arraystretch}{1.32}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\centering\arraybackslash}p{30mm}>{\centering\arraybackslash}p{37mm}>{\centering\arraybackslash}p{41mm}@{}}
+\toprule
+ & spin 1 & spin $\thalf$ & spin 2\\
+\midrule
+potential & $A_\mu$ & $\psi_\mu$ & $h_{\mu\nu}$,\ \ $g_{\mu\nu}=\eta_{\mu\nu}+2h_{\mu\nu}/\Mpl$\\
+gauge redundancy & $\delta A_\mu=\partial_\mu\lambda$ & $\delta\psi_\mu=\partial_\mu\epsilon$ & $\delta h_{\mu\nu}=\partial_\mu\xi_\nu+\partial_\nu\xi_\mu$\\
+field strength & $F_{\mu\nu}$ & $\psi_{\mu\nu}=\partial_\mu\psi_\nu-\partial_\nu\psi_\mu$ & $\Riem$\\
+on shell & $F_{\alpha\beta}\in(1,0)$ & $\psi_{\alpha\beta\gamma}\in(\thalf,0)$ & $\Psi_{\alpha\beta\gamma\delta}\in(2,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \hd{Spin 2.} $\Riem=$ Weyl $\oplus$ traceless Ricci $\oplus$ $R$, that is $20=10+9+1$ components in $(2,0)\oplus(0,2)\oplus(1,1)\oplus(0,0)$.
+ The Ricci parts vanish on shell, so only $\Weyl$ is left, with chiral halves $C_{L,R}=\half(C\pm i\tilde C)$.
+\item \hd{Every spin.} One free equation for the symmetric spinor with $2s$ indices: $\ \partial^{\alpha\dot\alpha}\varphi_{\alpha\beta\cdots}=0$. \lit{Penrose 1965}
+\item \textbf{Building blocks (spurions of $\Hs$): $\FL,\FR$;\ \ $\psiL,\psiR$;\ \ $\CL,\CR$, each with its derivatives.}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How (2/3): one module per field solves the equations of motion}
+\fsize
+\begin{center}
+\begin{tikzpicture}[node distance=7mm,
+  lev/.style={draw=teal!70!black,fill=teal!7,rounded corners=1mm,align=center,font=\footnotesize,inner xsep=5pt,inner ysep=2.5pt,minimum height=8.5mm},
+  eom/.style={draw=rust!80!black,fill=rust!7,rounded corners=1mm,align=center,font=\footnotesize,inner xsep=5pt,inner ysep=2.5pt,minimum height=8.5mm},
+  ar/.style={-{Latex[length=2mm]},color=slate}]
+\node[lev] (a) {$\CL$\\ $(2,0)$:\ \ 5};
+\node[lev,right=10mm of a] (b) {$\nabla\CL$, symmetrised\\ $(\tfrac52,\half)$:\ \ 12};
+\node[lev,right=10mm of b] (c) {$\nabla^2\CL$, symmetrised\\ $(3,1)$:\ \ 21};
+\node[right=4mm of c] (d) {$\cdots$};
+\node[eom,right=12mm of d] (e) {removed:\ \ $\nabla^{\mu}C_{\mu\nu\rho\sigma}=0$\\ $(\thalf,\half)$:\ \ 8};
+\draw[ar] (a)--node[above,font=\scriptsize,color=slate]{$\nabla$}(b);
+\draw[ar] (b)--node[above,font=\scriptsize,color=slate]{$\nabla$}(c); \draw[ar] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{-1.5mm}
+One derivative of $\CL$ has $20=12+8$ components, and the 8 are the equation of motion. Level $n$ of the module is the single irrep $(2+\tfrac n2,\tfrac n2)$, of dimension $(n+1)(n+5)$. Its character is generators $-$ relations $+$ relations among relations:
+\[
+\chi_{\CL}(\D;x)=\sum_{n\ge0}\D^{\,3+n}\,\chr{2+\frac n2,\frac n2}(x)
+=\D^{3}\,\PP\,\Big[\underbrace{\chr{2,0}}_{\text{$C$, all derivatives}}
+-\underbrace{\D\,\chr{\frac32,\frac12}}_{\text{$\nabla\!\cdot C=0$}}
++\underbrace{\D^{2}\chr{1,0}}_{\text{$\nabla\!\cdot\!\nabla\!\cdot C\equiv0$}}\Big]
+\]
+\vspace{-3mm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $x=(x_1,x_2)$: torus of $SU(2)_L\times SU(2)_R$;\ \ $\PP=\prod_{\pm,\pm}\big(1-\D\,x_1^{\pm1}x_2^{\pm1}\big)^{-1}$ generates all derivative monomials.
+\item \hd{Check} at $x=1$, $\D=q$:\ \ $(5-8q+3q^2)/(1-q)^4=\sum_{n}(n+1)(n+5)\,q^n$.\ \ The same three terms hold for every spin $s\ge1$.
+\item For canonical $h$, $C\sim\partial\partial h/\Mpl$ and $[\partial\partial h]=3$, the unitarity bound of $(2,0)$. The weight is therefore \hd{3, not the mass dimension 2}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How (3/3): the master formula}
+\fsize
+\[
+\Hs(\D,\{\phi_i\})=\Haar{\rm Lorentz}(x)\Haar{\rm gauge}(y)\ \frac{1}{\PP}\ \prod_i\PE\Big[\frac{\phi_i}{\D^{\Delta_i}}\,\chi_i(\D;x,y)\Big]\ +\ \Delta\Hs
+\]
+\vspace{-3mm}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+factor & what it does & removes\\
+\midrule
+$\PE[f]=\exp\sum_{r}\tfrac1rf(z^r)$ & all symmetric products of module elements (fermions: $\PEF$, antisymmetric) & EOM\\
+$1/\PP$ & divides out derivative towers: one representative modulo total derivatives & IBP\\
+$\Haar{}$ & keeps singlets: the constant term in $x_1,x_2$ of $(1-x_1^2)(1-x_2^2)\times$ integrand & identities\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-1mm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $\Delta\Hs$: finitely many terms of scaling dimension $\le4$.\ \ \hd{Grading:} $\phi_i\to\eps^{[\phi_i]}\phi_i$, $\D\to\eps\D$, so $\eps$ counts mass dimension. \lit{HLMM 2017; RSW eq.\,16}
+\item \hd{A known answer} (photon): $\ \Hs=\eps^{8}\big(\FL^4+\FL^2\FR^2+\FR^4\big)+\dots$, that is $(F_{\mu\nu}F^{\mu\nu})^2$, $(F_{\mu\nu}\tilde F^{\mu\nu})^2$, $(F_{\mu\nu}F^{\mu\nu})(F_{\rho\sigma}\tilde F^{\rho\sigma})$: Euler--Heisenberg and its CP-odd partner.
+\item \textbf{Counting operators $=$ extracting the constant term of a product of rational functions.}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results (1/3): pure gravity has 0, 2, 3, 7 operators at dimension 4, 6, 8, 10}
+\fsize
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+dimension & terms of $\Hs$ & basis & count\\
+\midrule
+4 & $\CL^2+\CR^2$ & $\cC$,\ \ $\tcC$:\ \ Euler and Pontryagin densities & $2\to\alert{0}$\\
+6 & $\CL^3+\CR^3$ & $\cI$,\ \ $\tcI$ & \alert{2}\\
+8 & $\CL^4+\CL^2\CR^2+\CR^4$ & $\cC^2$,\ \ $\cC\tcC$,\ \ $\tcC^2$ & \alert{3}\\
+10 & $\CL^5+\CL^3\CR^2+\CL^2\CR^3+\CR^5+(\CL^4+\CL^2\CR^2+\CR^4)\D^2$ & $\cI\cC$, $\tcI\cC$, $\cI\tcC$, $\tcI\tcC$, $\cF\cC$, $\cF\tcC$, $\tcF\tcC$ & \alert{7}\\
+12 & $7\,C^6+4\,\D^2C^5+8\,\D^4C^4$ \ \ (our continuation) & & \alert{19}\\
+\bottomrule
+\end{tabular}\\[1.5mm]
+$\cC=\Weyl C^{\mu\nu\rho\sigma}$,\ \ $\cI=C_{\mu\nu}{}^{\rho\sigma}C_{\rho\sigma}{}^{\alpha\beta}C_{\alpha\beta}{}^{\mu\nu}$,\ \ $\cF=(\nabla_\alpha\Weyl)(\nabla^\alpha C^{\mu\nu\rho\sigma})$;\ \ tilde: one $C$ replaced by its dual $\tilde C$\ \ \lit{RSW eqs 47--51}
+\end{center}
+\vspace{-1mm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \hd{Dimension 4:} on shell both are total derivatives. Einstein gravity has no free parameter here.
+\item \hd{Dimension 6:} $\cI$ is the two-loop counterterm; $\CL^3$, $\CR^3$ are the same-helicity 3-graviton amplitudes.
+\item \hd{No derivatives:} $\Hs=\big[(1-\CL^2)(1-\CL^3)(1-\CR^2)(1-\CR^3)\big]^{-1}$. Per chirality the invariants of the binary quartic $\Psi_{\alpha\beta\gamma\delta}$ are generated by a quadratic and a cubic one ($I$ and $J$ of the Petrov classification).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results (2/3): with matter, and from counting to construction}
+\fsize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.45\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llc@{}}
+\toprule
+theory & order & count\\
+\midrule
+SM $+$ gravity & dimension 6 & \alert{10}\\
+(operators with $C$) & dimension 7 & 0\\
+ & dimension 8, $N_f=1$ & \alert{103}\\
+ & dimension 8, $N_f=3$ & \alert{1009}\\
+\midrule
+shift-symmetric & 6 derivatives & \alert{8}\\
+scalar $+$ gravity & 8 derivatives & \alert{26}\\
+\bottomrule
+\end{tabular}\\[1mm]
+{\scriptsize\color{slate}[RSW eqs 58, 60, 67, Table 2; all recomputed]}
+\end{column}
+\begin{column}{0.52\textwidth}
+\hd{Dimension 6, written out} \lit{RSW eq.\,68}
+\[
+\cI,\ \ \tcI,\ \ H^\dagger H\,\cC,\ \ H^\dagger H\,\tcC,\ \
+X^{\mu\nu}X^{\rho\sigma}\Weyl,\ \ X^{\mu\nu}X^{\rho\sigma}\tilde C_{\mu\nu\rho\sigma}
+\]
+with $X=B,\,W,\,G$:\ \ $2+2+3+3=10$.\par\smallskip
+\hd{Construction.} $\Hs$ gives the field content and the multiplicity of every class. For multiplicity one, any non-vanishing contraction is the basis element.
+\end{column}
+\end{columns}
+\smallskip
+\hd{Cross-check with amplitudes.} A trilinear operator is a 3-point amplitude. For $h_1+h_2+h_3>0$:
+\[
+\mathcal A\ \propto\ [12]^{\,h_1+h_2-h_3}\,[23]^{\,h_2+h_3-h_1}\,[31]^{\,h_3+h_1-h_2},\qquad\text{field-strength operators need all exponents $\ge0$.}
+\]
+$(2,1,1)$: exponents $(2,0,2)$, and $\CL X_L^2$ is in $\Hs$.\quad $(2,1,-1)$: exponents $(4,-2,0)$, and $\CL X_LX_R$ is absent (this amplitude is the minimal coupling, which comes from the kinetic term).
+\end{frame}
+
+\begin{frame}{Results (3/3): spin $\thalf$ is one more module (own computation)}
+\fsize
+\hd{Module} (field strength with all its derivatives, modulo the EOM). On shell the Rarita--Schwinger field strength is $\psi_{\alpha\beta\gamma}\in(\thalf,0)$. With canonical $[\psi_\mu]=\thalf$ its dimension $\tfrac52$ is exactly the unitarity bound, so no weight is reassigned:
+\[
+\chi_{\psiL}=\D^{5/2}\,\PP\,\big[\chr{\frac32,0}-\D\,\chr{1,\frac12}+\D^{2}\chr{\frac12,0}\big],\qquad
+\text{check:}\ \ (4-6q+2q^2)/(1-q)^4=\textstyle\sum_n(n+1)(n+4)\,q^n .
+\]
+\hd{Series} for graviton $+$ Majorana gravitino ($\psiL,\psiR$ anticommute, hence $\PEF$); terms with the gravitino:
+\[
+\Hs\supset\eps^{5}\big(\psiL^2+\psiR^2\big)+\eps^{7}\big(\CL\psiL^2+\CR\psiR^2\big)
++\eps^{9}\big(2\,\CL^2\psiL^2+\CL^2\psiR^2+\CR^2\psiL^2+2\,\CR^2\psiR^2\big)+\dots
+\]
+\vspace{-4mm}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+dimension & count & representative & reading\\
+\midrule
+5 & $2\to\alert{0}$ & $\psi^{\alpha\beta\gamma}\psi_{\alpha\beta\gamma}$ & both removable: a total derivative, and an EOM term\\
+7 & \alert{2} & $\Psi^{\alpha\beta\gamma\delta}\psi_{\alpha\beta\epsilon}\psi_{\gamma\delta}{}^{\epsilon}$ & the 3-point amplitudes $[12]^2[23][31]^2$ and $\langle12\rangle^2\langle23\rangle\langle31\rangle^2$\\
+9 & \alert{6} & $\Psi^2\psi^2$ (two),\ \ $\Psi^2\bar\psi^2$ (one) & by hand: $\Sym^2(\mathbf5)=\mathbf9\oplus\mathbf5\oplus\mathbf1$,\ \ $\Lambda^2(\mathbf4)=\mathbf5\oplus\mathbf1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-1mm}
+Left-handed representatives; the conjugates double the count. No $\CL\psiR^2$: its amplitude would need negative powers of brackets.\par\smallskip
+\textbf{The first gravitino operator that survives is $\psi^2C$, at dimension 7.}
+\end{frame}
+
+\begin{frame}{Limits: what the count does not see}
+\fsize
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item \textbf{Relations that need the potentials.} $F\tilde F$, the Euler and Pontryagin densities and
+$\varepsilon^{\mu\nu\rho\sigma}\bar\psi_{\mu\nu}\psi_{\rho\sigma}=4\,\partial_\mu(\varepsilon^{\mu\nu\rho\sigma}\bar\psi_\nu\partial_\rho\psi_\sigma)$
+are total derivatives of gauge-variant currents. They are counted, and dropped by hand. All sit at the lowest order of their sector.
+\item \textbf{Index contractions.} It counts; the explicit basis is written afterwards. Young-tableau and on-shell methods construct directly. \lit{Henning, Melia 2019; Li et al.\ 2020}
+\item \textbf{Dimension $\le4$, and $d>4$.} $\Delta\Hs$ is known in closed form only for unitary conformal modules, and the Weyl module is one only in $d=4$. \lit{RSW App.~E}
+\item \textbf{Supersymmetry.} An interacting massless gravitino requires local supersymmetry. Our numbers count Lorentz-invariant component structures, not supermultiplets (components grouped by supersymmetry), and say nothing about consistency.
+\item \textbf{Mass.} A massive gravitino has no gauge redundancy and needs a different, massive module.
+\end{enumerate}
+\smallskip
+\textbf{Exact for what it counts: local operators built from field strengths, modulo EOM and IBP.}
+\end{frame}
+
+\begin{frame}{Computation: exact polynomial arithmetic, checked against the paper}
+\fsize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\hd{Algorithm} (own Python script, exact integers)
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Characters are sparse Laurent polynomials in $x_1,x_2$ and the gauge variables.
+\item Products are truncated at a fixed power of $\eps$, which is exact arithmetic in a quotient ring.
+\item $\PE\big[\sum_m c_m\,m\big]=\prod_m(1-m)^{-c_m}$ over the monomials $m$ of the character; $\PEF$: $\prod_m(1+m)^{c_m}$.
+\item Multiply by the polynomial $1/P$ and the Haar measure and keep the constant term. No integral is evaluated numerically.
+\end{enumerate}
+\end{column}
+\begin{column}{0.47\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{54mm}l@{}}
+\toprule
+\hd{Checks} against RSW & \\
+\midrule
+Euler--Heisenberg, eq.\,25 & agrees\\
+pure gravity to dimension 10, eq.\,47 & agrees\\
+derivative-free series, eq.\,52 & agrees\\
+scalar $+$ gravity, eqs 58 and 60 & agrees\\
+GRSMEFT dimension 6, eq.\,67 & agrees\\
+GRSMEFT dimension 8, all 13 classes & agrees\\
+\midrule
+second, independent implementation & agrees\\
+three-term bracket $=$ module, $s\le3$ & exact\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\smallskip
+The full validation takes about 15 s on a laptop. GrIP \lit{Banerjee, Chakrabortty, Prakash, Rahaman 2020} automates the method for spins 0, $\half$, 1; the modules of spin $\thalf$ and 2 were therefore coded directly. A new spin is one line: the bracket of slide 4.\par\smallskip
+\textbf{Every number shown in this talk has been reproduced with our own code, in exact arithmetic.}
+\end{frame}
+
+\begin{frame}{Summary}
+\fsize
+\textbf{Einstein gravity has no free parameter at dimension 4 and exactly two at dimension 6. Every such number is a constant term of one generating function:}
+\[
+\Hs=\Haar{}\ \frac{1}{P}\ \prod_i\PE\Big[\frac{\phi_i\,\chi_i}{\D^{\Delta_i}}\Big]+\Delta\Hs,\qquad
+\chi_s=\D^{s+1}P\,\big[\chr{s,0}-\D\,\chr{s-\frac12,\frac12}+\D^2\chr{s-1,0}\big]\quad(s\ge1).
+\]
+\vspace{-2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.63\textwidth}
+\hd{Problem.} A basis of local operators for the graviton and the gravitino, modulo EOM, IBP and algebraic identities.\par\smallskip
+\hd{Method.} Field strengths $F_{\alpha\beta}$, $\psi_{\alpha\beta\gamma}$, $\Psi_{\alpha\beta\gamma\delta}$ with their derivatives. EOM: the bracket of $\chi_s$. IBP: the factor $1/P$. Identities: the group integral.\par\smallskip
+\hd{Ours.} The spin-$\thalf$ sector; a recomputation of every RSW series used; dimension 12 of pure gravity; an elementary proof that the bracket is exact (report).\par\smallskip
+\hd{Limits.} Topological densities are removed by hand. For the gravitino we count components rather than supermultiplets, and the basis is constructed separately.
+\end{column}
+\begin{column}{0.345\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{0.98}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llc@{}}
+\toprule
+sector & dimension & count\\
+\midrule
+pure gravity & 4 & $2\to\alert{0}$\\
+ & 6 & \alert{2}\\
+ & 8 & \alert{3}\\
+ & 10 & \alert{7}\\
+ & 12 & \alert{19}\\
+\midrule
+SM $+$ gravity & 6 & \alert{10}\\
+ & 8 & \alert{103}\\
+ & 8\ \ ($N_f=3$) & \alert{1009}\\
+\midrule
+with gravitino & 5 & $2\to\alert{0}$\\
+ & 7 & \alert{2}\\
+ & 9 & \alert{6}\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}
