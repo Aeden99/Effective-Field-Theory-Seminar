@@ -1,0 +1,437 @@
+\documentclass[aps,prd,onecolumn,nofootinbib,superscriptaddress,10pt,a4paper]{revtex4-2}
+\usepackage{amsmath,amssymb}
+
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Hs}{\mathcal{H}}
+\newcommand{\CL}{C_{L}}
+\newcommand{\CR}{C_{R}}
+\newcommand{\psiL}{\psi_{L}}
+\newcommand{\psiR}{\psi_{R}}
+\newcommand{\PE}{\mathrm{PE}}
+\newcommand{\PEF}{\mathrm{PEF}}
+\newcommand{\chr}[1]{\chi_{(#1)}}
+\newcommand{\Mpl}{M_{\rm Pl}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\tcI}{\tilde{\mathcal{I}}}
+\newcommand{\tcC}{\tilde{\mathcal{C}}}
+\newcommand{\tcF}{\tilde{\mathcal{F}}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\thalf}{\tfrac32}
+
+\begin{document}
+
+\title{Operator construction with spin-2 and spin-3/2 fields: Hilbert-series methods}
+\author{Devansh Bhardwaj}
+\affiliation{Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India}
+\date{22 November 2026}
+
+\begin{abstract}
+The Hilbert-series method is used to count the independent operators of effective field theories with massless
+fields of spin 2 and $\thalf$. The construction of Ruhdorfer, Serra and Weiler for the graviton, in which the
+operators are built from the Weyl tensor, is reviewed, and the series of that work quoted here were reproduced with
+a code written for this purpose. The method is then applied to the gravitino. We show how the
+chiral representations $(s,0)\oplus(0,s)$ and the weight $s+1$ of the field strengths arise, derive the three-term
+character of a massless field of any spin from an exact sequence, and give the graviton-gravitino series through
+mass dimension 11. The weight $\tfrac52$ of the gravitino is compared with the canonical dimension used for
+superfields.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+An effective field theory (EFT) is fixed by its fields, its symmetries and a power counting. At every order all
+local operators allowed by the symmetries are written,
+\begin{equation}
+\mathcal L=\mathcal L_{d\le4}+\sum_{d>4}\frac{1}{\Lambda^{d-4}}\sum_{i=1}^{n_d}c^{(d)}_i\,\mathcal O^{(d)}_i ,
+\label{eq:eft}
+\end{equation}
+and the first thing needed is $n_d$, the number of independent operators of mass dimension $d$. Operators are
+identified when they differ by (i) terms proportional to the equations of motion (EOM), which are removed by field
+redefinitions, (ii) total derivatives, i.e.\ integration by parts (IBP), and (iii) algebraic identities (Bianchi,
+Fierz, Schouten, and identities special to four dimensions). For the Standard Model (SM) the counting is done with
+the Hilbert-series method of Ref.~\cite{HLMM2}.
+
+For gravity the question arises already in general relativity, which is an EFT with the action
+\begin{equation}
+S=\int d^4x\,\sqrt{-g}\,\Big[-\frac{\Mpl^2}{2}R+a\,R^2+b\,R_{\mu\nu}R^{\mu\nu}+c\,R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}
++\frac{e}{\Lambda^2}\,\mathrm{Riem}^3+\dots\Big].
+\label{eq:gr}
+\end{equation}
+The terms with $R$ and $R_{\mu\nu}$ vanish on the leading EOM in vacuum and are removed by a redefinition of the
+metric. The third quadratic term is then removed by the Gauss--Bonnet identity of four dimensions. Nothing is left
+at dimension 4, which is why pure gravity is finite at one loop, and the first divergence, at two loops, is cubic
+in the curvature. Both statements are reviewed, with the original references, by Ruhdorfer, Serra and Weiler
+\cite{RSW} (RSW in what follows; their equation and table numbers are those of the arXiv version), who obtained the
+number of independent operators at each higher order. The assigned problem is to study that construction and its treatment of the redundancies, for spin 2 and
+for spin $\thalf$. Secs.~\ref{sec:hs} and \ref{sec:grav} and the characters of Sec.~\ref{sec:blocks} follow RSW,
+where spin $\thalf$ is not treated. The proof in Sec.~\ref{sec:blocks}, the gravitino series of
+Sec.~\ref{sec:gravitino} and the code of Sec.~\ref{sec:code} are our own.
+
+\section{Building blocks}\label{sec:blocks}
+
+\subsection{Field strengths and their chiral parts}\label{sec:chiral}
+
+A massless particle of helicity $\pm s$ with $s\ge1$ is described by a potential with a gauge redundancy
+(Table~\ref{tab:fields}). An operator has to be gauge invariant, so a potential can enter only through its field
+strength. We work with the Euclidean Lorentz group $SO(4)\simeq SU(2)_L\times SU(2)_R$, as RSW do, and label its
+representations by $(l_1,l_2)$, of dimension $(2l_1+1)(2l_2+1)$. A vector index is $(\half,\half)$, an antisymmetric
+pair of vector indices is $(1,0)\oplus(0,1)$ and a Majorana spinor is $(\half,0)\oplus(0,\half)$. Hence $F_{\mu\nu}$
+is $(1,0)\oplus(0,1)$, the Riemann tensor is $(2,0)\oplus(0,2)\oplus(1,1)\oplus(0,0)$ with $5+5+9+1=20$ components, and
+\begin{equation}
+\psi_{\mu\nu}:\quad\big[(1,0)\oplus(0,1)\big]\otimes\big[(\half,0)\oplus(0,\half)\big]
+=(\thalf,0)\oplus(0,\thalf)\oplus(1,\half)\oplus(\half,1)\oplus(\half,0)\oplus(0,\half),
+\label{eq:psidec}
+\end{equation}
+with $4+4+6+6+2+2=24$ components. Everything except the first two terms is removed by the EOM. For spin 2 the parts
+$(1,1)$ and $(0,0)$ are the traceless Ricci tensor and $R$. The Einstein equations fix them in terms of the matter
+stress tensor, and they vanish in vacuum. Only the Weyl tensor $C_{\mu\nu\rho\sigma}$ is left \cite{RSW}, with the
+chiral halves $C_{L,R}=\half(C\pm i\tilde C)$ in $(2,0)$ and $(0,2)$. For spin $\thalf$ the Rarita--Schwinger
+equation \cite{RS} is $\gamma^{\mu\nu\rho}\partial_\nu\psi_\rho=0$, with $\gamma^{\mu\nu\rho}$ the antisymmetrised
+product of gamma matrices. Contraction with $\gamma_\mu$ gives $\gamma^{\nu\rho}\psi_{\nu\rho}=0$, and the equation
+becomes
+\begin{equation}
+\gamma^{\mu}\psi_{\mu\nu}=0 .
+\label{eq:rs}
+\end{equation}
+The left side is a vector-spinor,
+$(\half,\half)\otimes[(\half,0)\oplus(0,\half)]=(1,\half)\oplus(\half,1)\oplus(\half,0)\oplus(0,\half)$, and each of
+its four parts is a non-zero multiple of the same part of Eq.~\eqref{eq:psidec}. The 16 conditions
+\eqref{eq:rs} therefore remove the last four terms of Eq.~\eqref{eq:psidec} and leave $(\thalf,0)\oplus(0,\thalf)$.
+
+In all three cases the on-shell field strength is the pair $(s,0)\oplus(0,s)$. In two-component notation $(s,0)$ is
+a totally symmetric spinor $\varphi_{\alpha_1\cdots\alpha_{2s}}$, and what remains of the EOM and of the Bianchi
+identity is the same for every spin,
+\begin{equation}
+\partial^{\alpha\dot\alpha}\varphi_{\alpha\beta\cdots}=0 .
+\label{eq:eom}
+\end{equation}
+A plane-wave solution is $\varphi_{\alpha_1\cdots\alpha_{2s}}=\lambda_{\alpha_1}\cdots\lambda_{\alpha_{2s}}\,e^{ip\cdot x}$
+with $p_{\alpha\dot\alpha}=\lambda_\alpha\tilde\lambda_{\dot\alpha}$. It contains $2s$ spinors $\lambda$ and no
+$\tilde\lambda$, so it has a single helicity, and the conjugate field has the opposite one \cite{EH}. The two chiral
+halves are thus the two helicity states of the particle.
+
+The dimension of the field strength follows from the kinetic term of the potential. A bosonic potential has a
+kinetic term with two derivatives and dimension 1, and its field strength contains $s$ derivatives. A fermionic
+potential has a kinetic term with one derivative, $\bar\psi_\mu\gamma^{\mu\nu\rho}\partial_\nu\psi_\rho$ for the
+gravitino, hence dimension $\thalf$, and its field strength contains $s-\half$ derivatives. In both cases the
+canonical dimension of the field strength is
+\begin{equation}
+\Delta=s+1 ,
+\label{eq:delta}
+\end{equation}
+i.e.\ $2$, $\tfrac52$ and $3$ for $s=1$, $\thalf$ and $2$. The same number is the lowest scaling dimension that
+unitarity allows for a conformal primary in $(s,0)$, and free fields saturate this bound \cite{HLMM2,RSW}.
+
+\begin{table}[t]
+\caption{Massless fields with a gauge redundancy. $\Delta$ is the canonical dimension of the field strength,
+Eq.~\eqref{eq:delta}. The spin-2 potential is defined by $g_{\mu\nu}=\eta_{\mu\nu}+2h_{\mu\nu}/\Mpl$ and has dimension 1.}
+\label{tab:fields}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$s$ & potential & gauge transformation & field strength & on shell & $\Delta$\\
+\hline
+$1$ & $A_\mu$ & $\delta A_\mu=\partial_\mu\lambda$ & $F_{\mu\nu}$ & $F_{\alpha\beta}\in(1,0)$ & $2$\\
+$\thalf$ & $\psi_\mu$ & $\delta\psi_\mu=\partial_\mu\epsilon$ & $\psi_{\mu\nu}=\partial_\mu\psi_\nu-\partial_\nu\psi_\mu$ & $\psi_{\alpha\beta\gamma}\in(\thalf,0)$ & $\tfrac52$\\
+$2$ & $h_{\mu\nu}$ & $\delta h_{\mu\nu}=\partial_\mu\xi_\nu+\partial_\nu\xi_\mu$ & $R_{\mu\nu\rho\sigma}$ & $\Psi_{\alpha\beta\gamma\delta}\in(2,0)$ & $3$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Single-particle modules and their characters}
+
+Derivatives of a field strength are restricted in the same way. An antisymmetrised pair of covariant derivatives is
+a commutator and gives a field strength times a term with fewer derivatives. A derivative contracted with an index
+of $\varphi$ vanishes by Eq.~\eqref{eq:eom}, and $\partial^2\varphi=0$. What is left with $n$ derivatives is the
+totally symmetrised derivative, a single irreducible representation,
+\begin{equation}
+\partial^n\varphi\ \in\ \big(s+\tfrac n2,\tfrac n2\big),\qquad \dim=(n+1)(n+2s+1).
+\label{eq:levels}
+\end{equation}
+The set of all these levels is called the single-particle module \cite{HLMM2}. Its character, with a variable $\D$
+counting the dimension, is
+\begin{equation}
+\chi_s(\D;x)=\sum_{n\ge0}\D^{\,s+1+n}\,\chr{s+\frac n2,\frac n2}(x)
+=\D^{\,s+1}\,P(\D;x)\,\Big[\chr{s,0}-\D\,\chr{s-\frac12,\frac12}+\D^{2}\,\chr{s-1,0}\Big],
+\label{eq:char}
+\end{equation}
+\begin{equation}
+P(\D;x)=\frac{1}{(1-\D x_1x_2)(1-\D/x_1x_2)(1-\D x_1/x_2)(1-\D x_2/x_1)} .
+\label{eq:P}
+\end{equation}
+Here $x=(x_1,x_2)$ parametrises the maximal torus of $SU(2)_L\times SU(2)_R$,
+$\chr{l_1,l_2}=\chi_{l_1}(x_1)\chi_{l_2}(x_2)$ with $\chi_l(x)=\sum_{m=-l}^{l}x^{2m}$, and $P$ generates all
+monomials in the derivatives. Eq.~\eqref{eq:char} is the character of the short conformal representation
+$[s+1;(s,0)]$ and follows from the shortening rule of Ref.~\cite{HLMM2}. For
+the graviton the weight 3 is the dimension of $\partial\partial h$. The Weyl tensor that enters the action is
+$C\sim\partial\partial h/\Mpl$, of mass dimension 2, which is below the unitarity bound, and RSW assign
+$\Delta_C=3$ to it formally. The two numbers are used at different places (Sec.~\ref{sec:hs}).
+
+The bracket of Eq.~\eqref{eq:char} contains all derivatives of $\varphi$, minus all derivatives of the EOM, plus
+all derivatives of $\partial^{\beta}{}_{\dot\alpha}\partial^{\alpha\dot\alpha}\varphi_{\alpha\beta\cdots}$. The last
+expression vanishes identically, being $\Box$ times an antisymmetrisation of a symmetric spinor, and was therefore
+subtracted once too often. That no further relation exists is shown below. In momentum space let
+$S=\mathbb C[p_{\alpha\dot\alpha}]$, and let $F_0$, $F_1$, $F_2$ be the free graded $S$-modules generated by the
+components of $\varphi\in(s,0)$ in degree 0, of the EOM $E\in(s-\half,\half)$ in degree 1, and of the identities
+$t\in(s-1,0)$ in degree 2, with the maps
+\begin{equation}
+d_1:\ E^{\dot\alpha}{}_{\beta_2\cdots\beta_{2s}}\mapsto p^{\alpha\dot\alpha}\varphi_{\alpha\beta_2\cdots\beta_{2s}},\qquad
+d_2:\ t_{\beta_3\cdots\beta_{2s}}\mapsto p^{\beta_2}{}_{\dot\alpha}\,E^{\dot\alpha}{}_{\beta_2\beta_3\cdots\beta_{2s}} .
+\label{eq:maps}
+\end{equation}
+
+\emph{Proposition.} For $s\ge1$ the sequence
+\begin{equation}
+0\longrightarrow F_2\xrightarrow{\ d_2\ }F_1\xrightarrow{\ d_1\ }F_0\longrightarrow M_s\longrightarrow0,\qquad M_s=F_0/\mathrm{im}\,d_1,
+\label{eq:seq}
+\end{equation}
+is exact, and the part of $M_s$ of degree $n$ is the representation $(s+\tfrac n2,\tfrac n2)$.
+
+\emph{Proof.} We use $p^{\beta}{}_{\dot\alpha}p^{\alpha\dot\alpha}=\kappa\,p^2\epsilon^{\beta\alpha}$ with a constant
+$\kappa\neq0$, from which $d_1d_2=0$. (a) The degree-$n$ part of $F_0$ is spanned by
+$p_{\alpha_1\dot\alpha_1}\cdots p_{\alpha_n\dot\alpha_n}\varphi_{\beta_1\cdots\beta_{2s}}$. Its totally symmetric part is
+one copy of $(s+\frac n2,\frac n2)$. The image of $d_1$ in this degree is built from $n-1$ momenta and $E$, so its
+first Lorentz label is at most $s+\frac n2-1$, and by Schur's lemma it does not contain that copy. (b) Any other
+component is antisymmetric in a pair of like indices, hence contains either $p^{\beta}{}_{\dot\alpha}\varphi_{\beta\cdots}$,
+which is $d_1E$, or $p^2\varphi$, which is $d_1$ of $p_{\beta\dot\alpha}E^{\dot\alpha}{}_{\cdots}$ up to a constant.
+So the degree-$n$ part of $M_s$ is exactly $(s+\frac n2,\frac n2)$. (c) $d_2t$ is the symmetrised product
+$p_{(\beta_2}{}^{\dot\alpha}t_{\beta_3\cdots\beta_{2s})}$. Contracting it with one more momentum,
+$p^{\beta_2}{}_{\dot\alpha}(d_2t)^{\dot\alpha}{}_{\beta_2\cdots\beta_{2s}}$, gives
+$\pm\frac{2s}{2s-1}\,\kappa\,p^2\,t_{\beta_3\cdots\beta_{2s}}$, the sign depending on the convention for raising indices,
+so that $d_2t=0$ implies $t=0$. (d) In degree $n$ one has, by expanding the binomials,
+\begin{equation}
+\dim F_0-\dim F_1+\dim F_2=(2s+1)\tbinom{n+3}{3}-4s\tbinom{n+2}{3}+(2s-1)\tbinom{n+1}{3}=(n+1)(n+2s+1),
+\label{eq:count}
+\end{equation}
+which by (b) is $\dim M_s$. Hence $\dim\ker d_1=\dim F_1-\dim F_0+\dim M_s=\dim F_2=\dim\mathrm{im}\,d_2$, the last
+step by (c), and $\mathrm{im}\,d_2=\ker d_1$. $\blacksquare$
+
+Taking characters of Eq.~\eqref{eq:seq} gives Eq.~\eqref{eq:char}. The ranks of $d_1$ and $d_2$ were also computed
+for $s\le3$ and $n\le5$ (Sec.~\ref{sec:code}).
+
+\section{The Hilbert series}\label{sec:hs}
+
+The Hilbert series is the generating function
+\begin{equation}
+\Hs(\D,\{\phi_i\})=\sum_{k,\,r}c_{k,r}\,\D^{k}\,\phi_1^{r_1}\cdots\phi_n^{r_n},
+\end{equation}
+where $c_{k,r}$ is the number of independent operators with $k$ derivatives and $r_i$ fields $\phi_i$, the $\phi_i$
+being used as formal variables (spurions). It is given by \cite{HLMM2,RSW}
+\begin{equation}
+\Hs=\int d\mu_{\rm Lorentz}(x)\int d\mu_{\rm gauge}(y)\ \frac{1}{P(\D;x)}\ \prod_i\PE\Big[\frac{\phi_i}{\D^{\Delta_i}}\,\chi_i(\D;x,y)\Big]+\Delta\Hs ,
+\label{eq:master}
+\end{equation}
+with $\chi_i$ the character of Eq.~\eqref{eq:char} times the gauge character of the field. The plethystic
+exponential,
+\begin{equation}
+\PE[f](z)=\exp\Big[\sum_{r\ge1}\frac{f(z^r)}{r}\Big],\qquad\PEF[f](z)=\exp\Big[\sum_{r\ge1}\frac{(-1)^{r+1}f(z^r)}{r}\Big],
+\label{eq:pe}
+\end{equation}
+generates the symmetric products of the modules, and $\PEF$ the antisymmetric ones needed for fermions. The EOM are
+already absent from the modules. In a product of conformal representations a total derivative is a descendant, and
+the factor $1/P$ keeps the primaries only, which removes the IBP redundancy \cite{HLMM2}. The Haar integrals,
+\begin{equation}
+\int d\mu_{\rm Lorentz}=\oint\frac{dx_1}{2\pi i\,x_1}\oint\frac{dx_2}{2\pi i\,x_2}\,(1-x_1^2)(1-x_2^2),
+\label{eq:haar}
+\end{equation}
+and similarly for the gauge group, project on singlets by orthonormality of the characters. Since only the
+representation content enters, algebraic identities never have to be imposed. The term $\Delta\Hs$ consists of
+finitely many terms of scaling dimension at most 4 \cite{HLMM2}; for pure gravity $\Delta\Hs=-\D^4$ \cite{RSW}.
+
+The division by $\D^{\Delta_i}$ in Eq.~\eqref{eq:master} removes the weight
+of the primary, after which $\D$ counts derivatives only. The series is then expanded after the rescaling
+$\phi_i\to\eps^{[\phi_i]}\phi_i$, $\D\to\eps\D$, with $[\phi_i]$ the mass dimension, so that the power of $\eps$ is
+the mass dimension of the operator. The scaling dimension $\Delta_i$ thus fixes the module, and $[\phi_i]$ fixes the
+order at which a term appears. Among the fields used here they differ only for the Weyl tensor, $\Delta_C=3$ and
+$[C]=2$. As a check, for the photon alone (spurions $F_L,F_R$) the terms of order $\eps^8$ are $F_L^4+F_L^2F_R^2+F_R^4$, i.e.\
+$(F_{\mu\nu}F^{\mu\nu})^2$, $(F_{\mu\nu}\tilde F^{\mu\nu})^2$ and
+$(F_{\mu\nu}F^{\mu\nu})(F_{\rho\sigma}\tilde F^{\rho\sigma})$, the Euler--Heisenberg operators and their CP-odd
+partner \cite{RSW}.
+
+\section{Spin 2}\label{sec:grav}
+
+\subsection{Pure gravity}
+
+With the spurions $\CL,\CR$ Eq.~\eqref{eq:master} gives
+\begin{multline}
+\Hs=\eps^{4}(\CL^2+\CR^2)+\eps^{6}(\CL^3+\CR^3)+\eps^{8}(\CL^4+\CL^2\CR^2+\CR^4)\\
++\eps^{10}\big(\CL^5+\CL^3\CR^2+\CL^2\CR^3+\CR^5+(\CL^4+\CL^2\CR^2+\CR^4)\D^2\big)+O(\eps^{12}).
+\label{eq:grav}
+\end{multline}
+This is Eq.~(47) of RSW, and it was reproduced with our code. The operators are listed in Table~\ref{tab:grav}, in terms of
+$\cC=C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}$, $\cI=C_{\mu\nu}{}^{\rho\sigma}C_{\rho\sigma}{}^{\alpha\beta}C_{\alpha\beta}{}^{\mu\nu}$,
+$\cF=(\nabla_\alpha C_{\mu\nu\rho\sigma})(\nabla^\alpha C^{\mu\nu\rho\sigma})$, and the same with one $C$ replaced by its dual
+$\tilde C$ (written with a tilde).
+
+\begin{table}[t]
+\caption{Pure gravity. The count at dimension 12 continues Eq.~\eqref{eq:grav} with our code.}
+\label{tab:grav}
+\begin{ruledtabular}
+\begin{tabular}{clc}
+dimension & operators & count\\
+\hline
+4 & $\cC$, $\tcC$ (total derivatives on shell, dropped) & $2\to0$\\
+6 & $\cI$, $\tcI$ & 2\\
+8 & $\cC^2$, $\cC\tcC$, $\tcC^2$ & 3\\
+10 & $\cI\cC$, $\tcI\cC$, $\cI\tcC$, $\tcI\tcC$, $\cF\cC$, $\cF\tcC$, $\tcF\tcC$ & 7\\
+12 & $7\ C^6$, $4\ \D^2C^5$, $8\ \D^4C^4$ & 19\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+At dimension 4 the series contains two terms although Sec.~\ref{sec:intro} found none. On shell $\cC$ is the Euler
+density and $\tcC$ is the Pontryagin density. Both are total derivatives, but of currents that are not gauge
+invariant, and a count that uses field strengths only does not see this. They are dropped by hand, as $F\tilde F$
+is for the photon \cite{HLMM2}. At dimension 6 there are two operators. $\cI$ is the counterterm that appears at two loops
+\cite{RSW}, and the chiral combinations $\CL^3$, $\CR^3$ are the two three-graviton amplitudes in which all
+helicities are equal. Derivatives of $C$ first appear at dimension 10. Continuing the expansion we find 19 operators at
+dimension 12. Explicit operators at this order are contained
+in the basis of Ref.~\cite{HKS}.
+
+Without derivatives the series sums to $[(1-\CL^2)(1-\CL^3)(1-\CR^2)(1-\CR^3)]^{-1}$ \cite{RSW}, so that the
+invariants of each chiral half are generated freely by one quadratic and one cubic invariant.
+
+\subsection{Matter, and the construction of operators}
+
+With matter only further modules are added to Eq.~\eqref{eq:master}. For the SM coupled to gravity the operators
+containing the Weyl tensor number 10 at dimension 6, none at dimension 7, and 103 at dimension 8 for one generation
+(1009 for three) \cite{RSW}. These numbers were reproduced, at dimension 8 separately for each of the 13 classes of
+Table~2 of RSW. At dimension 6 the operators are $\cI$, $\tcI$, $H^\dagger H\,\cC$, $H^\dagger H\,\tcC$ and
+$X^{\mu\nu}X^{\rho\sigma}C_{\mu\nu\rho\sigma}$, $X^{\mu\nu}X^{\rho\sigma}\tilde C_{\mu\nu\rho\sigma}$ for $X=B,W,G$. For a
+shift-symmetric scalar coupled to gravity the series has 8 terms with six derivatives and 26 with eight \cite{RSW}.
+
+The series gives the field content and the multiplicity of each class of operators. The index contractions have to
+be found afterwards. For multiplicity one any contraction that does not vanish can be taken, and otherwise as many
+independent contractions as counted are chosen. Operators with three fields can be checked independently, since
+they correspond to three-point amplitudes. For total helicity $h_1+h_2+h_3>0$ little-group scaling fixes \cite{EH}
+\begin{equation}
+\mathcal A\propto[12]^{h_1+h_2-h_3}[23]^{h_2+h_3-h_1}[31]^{h_3+h_1-h_2},
+\label{eq:amp}
+\end{equation}
+and for negative total helicity the same holds with angle brackets and $h_i\to-h_i$. An operator built from field
+strengths gives a polynomial, so all three exponents have to be non-negative. This allows $\CL X_L^2$, in which all
+helicities have the same sign and the exponents are $(2,0,2)$, and forbids $\CL X_LX_R$, exponents $(4,-2,0)$, as
+in the series. The second amplitude exists, but it is the minimal coupling contained in the kinetic term.
+
+\section{Spin 3/2}\label{sec:gravitino}
+
+\subsection{The graviton-gravitino series}
+
+For the gravitino the same steps are followed. On shell the field strength is $\psi_{\alpha\beta\gamma}\in(\thalf,0)$
+with its conjugate (Sec.~\ref{sec:chiral}), for which the anticommuting spurions $\psiL,\psiR$ are introduced. The
+weight is $\Delta=\tfrac52$ by Eq.~\eqref{eq:delta}. For a canonically normalised $\psi_\mu$ this is also the mass
+dimension of the field strength, so that no formal assignment as for the Weyl tensor is needed, and the Proposition
+of Sec.~\ref{sec:blocks} applies with $s=\thalf$,
+\begin{equation}
+\chi_{\psiL}=\D^{5/2}\,P(\D;x)\,\Big[\chr{\frac32,0}-\D\,\chr{1,\frac12}+\D^{2}\,\chr{\frac12,0}\Big],\qquad
+\dim(\text{level }n)=(n+1)(n+4).
+\end{equation}
+With $\PEF$ of Eq.~\eqref{eq:pe} for $\psiL,\psiR$, the terms of $\Hs$ for the graviton and a Majorana gravitino
+that contain the gravitino are found to be
+\begin{multline}
+\Hs\supset\eps^{5}(\psiL^2+\psiR^2)+\eps^{7}(\CL\psiL^2+\CR\psiR^2)
++\eps^{9}(2\,\CL^2\psiL^2+\CL^2\psiR^2+\CR^2\psiL^2+2\,\CR^2\psiR^2)\\
++\eps^{10}(\psiL^4+\psiL^2\psiR^2+\psiR^4+\CL\CR\psiL\psiR\,\D)+O(\eps^{11}),
+\label{eq:gravitino}
+\end{multline}
+with 16 terms at $\eps^{11}$ and none at $\eps^{6}$ and $\eps^{8}$. $\Delta\Hs$ does not contribute, since two
+gravitino spurions already have scaling dimension 5.
+
+The lowest terms can be checked by hand. Under $SU(2)_L$ the spurion $\psiL$ has spin $\thalf$ and $\CL$ has spin 2,
+with $\Lambda^2(\mathbf 4)=\mathbf 5\oplus\mathbf 1$ and $\mathrm{Sym}^2(\mathbf 5)=\mathbf 9\oplus\mathbf 5\oplus\mathbf 1$.
+Hence there is one singlet in $\psiL^2$, one in $\CL\psiL^2$ (from $\mathbf5\otimes\mathbf5$), two in $\CL^2\psiL^2$
+(from $\mathbf5\otimes\mathbf5$ and $\mathbf1\otimes\mathbf1$), one in $\CL^2\psiR^2$, and none in $\CL\psiR^2$,
+in agreement with Eq.~\eqref{eq:gravitino}.
+
+The two terms at dimension 5 are $\bar\psi_{\mu\nu}\psi^{\mu\nu}$ and
+$\varepsilon^{\mu\nu\rho\sigma}\bar\psi_{\mu\nu}\psi_{\rho\sigma}$. Neither survives, since
+\begin{equation}
+\varepsilon^{\mu\nu\rho\sigma}\bar\psi_{\mu\nu}\psi_{\rho\sigma}=4\,\partial_\mu\big(\varepsilon^{\mu\nu\rho\sigma}\bar\psi_\nu\partial_\rho\psi_\sigma\big),\qquad
+\bar\psi_{\mu\nu}\psi^{\mu\nu}=2\,\partial^\mu\big(\bar\psi_{\mu\nu}\psi^\nu\big)-2\,\big(\partial^\mu\bar\psi_{\mu\nu}\big)\psi^\nu ,
+\end{equation}
+and $\partial^\mu\psi_{\mu\nu}$ vanishes by Eq.~\eqref{eq:rs} and the Bianchi identity. Both steps need the potential,
+as for the two terms of dimension 4 in Sec.~\ref{sec:grav}, and the terms have to be dropped by hand. The first
+operators that survive are therefore at dimension 7,
+\begin{equation}
+\Psi^{\alpha\beta\gamma\delta}\,\psi_{\alpha\beta\epsilon}\,\psi_{\gamma\delta}{}^{\epsilon}\qquad\text{and its conjugate}.
+\end{equation}
+By Eq.~\eqref{eq:amp} they are the amplitudes $\langle12\rangle^2\langle23\rangle\langle31\rangle^2$ and
+$[12]^2[23][31]^2$ of a graviton and two gravitinos with helicities $\mp(2,\thalf,\thalf)$. Both change sign under
+exchange of the two fermions, as statistics requires. The term $\CL\psiR^2$ would need negative exponents and is
+absent.
+
+\subsection{Canonical dimension and superfields}\label{sec:super}
+
+In Eq.~\eqref{eq:gravitino} the gravitino is graded in the way RSW grade matter. Its field strength carries the
+canonical dimension $\tfrac52$, while the Weyl tensor carries 2. If $\psi_\mu$ is normalised with $1/\Mpl$ like
+$h_{\mu\nu}$, as in superspace, the field strength has dimension $\thalf$ and a term with $n_\psi$ gravitino spurions
+moves from $\eps^{d}$ to $\eps^{d-n_\psi}$ with the same coefficient.
+
+An interacting massless gravitino requires local supersymmetry \cite{GP}, and in a supersymmetric theory operators
+are built from superfields. This is how GrIP treats chiral and vector superfields \cite{GrIP}. The invariants are
+ordered there by the canonical dimension, which is 1 for a chiral superfield, 0 for a vector superfield $V$ and
+$\half$ for a covariant derivative $D_\alpha$, so that the field strength $W_\alpha\sim\bar D^2D_\alpha V$ has
+$\thalf$. The weight $\tfrac52$ is obtained in the same way. The graviton and the gravitino are components of one
+superfield $H_{\alpha\dot\alpha}$, which like $V$ has dimension 0, and the gauge-invariant field strength is the
+chiral superfield $W_{\alpha\beta\gamma}\sim\bar D^2D_{(\alpha}\partial_{\beta}{}^{\dot\gamma}H_{\gamma)\dot\gamma}$
+\cite{GGRS}, with three covariant derivatives and one $\partial$, i.e.\ $3\cdot\half+1=\tfrac52$. On shell
+\begin{equation}
+W_{\alpha\beta\gamma}=\psi_{\alpha\beta\gamma}+\theta^{\delta}\,\Psi_{\alpha\beta\gamma\delta} ,
+\label{eq:W}
+\end{equation}
+and with $[\theta]=-\half$ the two components have dimensions $\tfrac52$ and 3, the weights of
+Table~\ref{tab:fields}. A count in superfields would use the spurion $W$ and its conjugate in place of our four
+spurions and would keep only the supersymmetric combinations of the terms counted here, which we have not
+attempted. As one example, after the regrading above the terms $\CL^2\CR^2$, $\CL\CR\psiL\psiR\,\D$
+and $\psiL^2\psiR^2\,\D^2$ (the last one is of order $\eps^{12}$ in the grading of Eq.~\eqref{eq:gravitino}) all appear at order 8
+with coefficient 1, which is the field content of the invariant $\int d^4\theta\,W^2\bar W^2$. A massive gravitino
+has no gauge redundancy and would need a different module.
+
+\section{Computation}\label{sec:code}
+
+At a fixed order in $\eps$ the integrand of Eq.~\eqref{eq:master} is a Laurent polynomial in the group variables
+with integer coefficients, and by Eq.~\eqref{eq:haar} the Haar integral is the extraction of its constant term.
+The computation is therefore exact polynomial arithmetic, for which a Python script was written (standard library
+only). GrIP \cite{GrIP} automates the method for fields of spin 0, $\half$ and 1 and for superfields. The modules
+of spin $\thalf$ and 2 are not among its inputs, and in the script a module of any spin is specified by the bracket
+of Eq.~\eqref{eq:char}. The plethystic exponentials are evaluated in the product form
+\begin{equation}
+\PE[f]=\prod_m(1-m)^{-c_m},\qquad\PEF[f]=\prod_m(1+m)^{c_m}
+\label{eq:prod}
+\end{equation}
+for a character $f=\sum_mc_m\,m$ written as a sum of monomials (Eqs.~(95), (101) of RSW). Every factor is a binomial
+series with integer coefficients, and all products are truncated at the required order in $\eps$.
+
+As a check I wrote a second script, which shares no code with the first and evaluates Eq.~\eqref{eq:pe} with
+Newton's identities and exact fractions. The two scripts agree on the photon, pure-gravity, scalar and gravitino
+series, the last one through dimension 12. The SM counts were obtained with the first script only. Eqs.~(25), (47),
+(52), (58), (60), (67) of RSW and the 13 class counts of its Table~2 were reproduced. For the Proposition of
+Sec.~\ref{sec:blocks} the ranks of $d_1$ and $d_2$ were computed modulo the prime $p=1\,000\,003$. Since a rank
+cannot increase on reduction modulo $p$ and $d_1d_2=0$ bounds the sum of the two ranks by $\dim F_1$, the equality
+$\mathrm{rank}\,d_1+\mathrm{rank}\,d_2=\dim F_1$ found modulo $p$ holds over $\mathbb Q$.
+
+\section{Summary and limitations}\label{sec:limits}
+
+Operators with massless fields of spin 2 and $\thalf$ are built from the on-shell field strengths
+$\Psi_{\alpha\beta\gamma\delta}$ and $\psi_{\alpha\beta\gamma}$ and their symmetrised derivatives, which enter the
+characters with the weights 3 and $\tfrac52$. Pure gravity has 2, 3, 7, 19 operators at dimensions 6, 8, 10, 12, and
+the first gravitino operators that survive are the two of dimension 7. The method does not see relations that need
+the potentials, so that $F\tilde F$, the Euler and Pontryagin densities and the two gravitino bilinears of
+dimension 5 are counted and have to be dropped by hand. It gives numbers and field content only, and explicit bases
+are constructed separately \cite{HKS}.
+
+\begin{thebibliography}{99}
+\bibitem{HLMM2} B.~Henning, X.~Lu, T.~Melia and H.~Murayama, Operator bases, S-matrices, and their partition functions, JHEP \textbf{10} (2017) 199, arXiv:1706.08520.
+\bibitem{RSW} M.~Ruhdorfer, J.~Serra and A.~Weiler, Effective field theory of gravity to all orders, JHEP \textbf{05} (2020) 083, arXiv:1908.08050.
+\bibitem{RS} W.~Rarita and J.~Schwinger, On a theory of particles with half-integral spin, Phys.\ Rev.\ \textbf{60} (1941) 61.
+\bibitem{EH} H.~Elvang and Y.-t.~Huang, Scattering amplitudes, arXiv:1308.1697.
+\bibitem{HKS} R.~V.~Harlander, T.~Kempkens and M.~C.~Schaaf, Standard model effective field theory up to mass dimension 12, Phys.\ Rev.\ D \textbf{108} (2023) 055020, arXiv:2305.06832.
+\bibitem{GP} M.~T.~Grisaru and H.~N.~Pendleton, Soft spin 3/2 fermions require gravity and supersymmetry, Phys.\ Lett.\ B \textbf{67} (1977) 323.
+\bibitem{GrIP} U.~Banerjee, J.~Chakrabortty, S.~Prakash and S.~U.~Rahaman, Characters and group invariant polynomials of (super)fields: road to ``Lagrangian'', Eur.\ Phys.\ J.\ C \textbf{80} (2020) 938, arXiv:2004.12830.
+\bibitem{GGRS} S.~J.~Gates, M.~T.~Grisaru, M.~Ro\v{c}ek and W.~Siegel, \emph{Superspace, or One Thousand and One Lessons in Supersymmetry} (Benjamin/Cummings, 1983), arXiv:hep-th/0108200.
+\end{thebibliography}
+
+\end{document}
